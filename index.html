@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d18" />
+  <title>Mansi | HDWT Student Portfolio</title>
+  <meta name="description" content="A modern developer portfolio featuring interactive JavaScript projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d18; --panel: #111827; --panel2: #151f31; --text: #edf2ff;
+      --muted: #9aa8c0; --line: rgba(255,255,255,.09); --cyan: #67e8f9;
+      --purple: #a78bfa; --pink: #f0abfc; --green: #86efac; --danger: #fda4af;
+      --radius: 22px; --shadow: 0 22px 70px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      background: radial-gradient(circle at 80% 0%, rgba(124,58,237,.16), transparent 30%),
+                  radial-gradient(circle at 0% 35%, rgba(34,211,238,.09), transparent 28%), var(--bg);
+      color: var(--text); font-family: "DM Sans", sans-serif; line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .nav-wrap { position: sticky; top: 0; z-index: 20; background: rgba(9,13,24,.78); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { font: 700 1.2rem "Space Grotesk"; letter-spacing: -.7px; }
+    .logo span { color: var(--cyan); }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--cyan); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: var(--panel); color: var(--text); padding: 8px 12px; border-radius: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 12px; padding: 12px 18px; color: #07111b; font-weight: 700; background: linear-gradient(100deg,var(--cyan),#a5f3fc); box-shadow: 0 8px 28px rgba(103,232,249,.17); transition: transform .2s, filter .2s; }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.07); }
+    .btn.secondary { background: rgba(255,255,255,.06); border: 1px solid var(--line); color: var(--text); box-shadow: none; }
+    .hero { min-height: 650px; display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 50px; padding: 95px 0 80px; }
+    .eyebrow { display: inline-flex; gap: 9px; align-items: center; color: var(--cyan); border: 1px solid rgba(103,232,249,.22); background: rgba(103,232,249,.07); border-radius: 999px; padding: 7px 13px; font-size: .82rem; margin-bottom: 24px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 14px var(--green); }
+    h1,h2,h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.13; }
+    h1 { font-size: clamp(2.8rem, 6vw, 5rem); letter-spacing: -3px; max-width: 720px; }
+    .gradient-text { background: linear-gradient(100deg,var(--cyan),var(--purple) 60%,var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { max-width: 620px; color: var(--muted); font-size: 1.08rem; margin: 24px 0 30px; }
+    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; }
+    .hero-card { position: relative; border: 1px solid var(--line); border-radius: 28px; padding: 28px; background: linear-gradient(145deg,rgba(167,139,250,.13),rgba(17,24,39,.9) 55%); box-shadow: var(--shadow); overflow: hidden; }
+    .hero-card:before { content:""; position:absolute; width:220px; height:220px; border-radius:50%; background:rgba(103,232,249,.12); filter:blur(45px); right:-80px; top:-80px; }
+    .avatar { width: 76px; height: 76px; display:grid; place-items:center; border-radius: 22px; font:700 1.6rem "Space Grotesk"; color:#08111b; background:linear-gradient(135deg,var(--cyan),var(--purple)); margin-bottom: 24px; }
+    .hero-card h3 { font-size: 1.35rem; margin-bottom: 8px; }
+    .hero-card p { margin: 0; font-size: .94rem; }
+    .mini-stats { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:26px; }
+    .mini-stat { background:rgba(255,255,255,.045); border:1px solid var(--line); border-radius:15px; padding:14px; }
+    .mini-stat strong { display:block; font:700 1.4rem "Space Grotesk"; color:var(--cyan); }
+    .mini-stat span { color:var(--muted); font-size:.8rem; }
+    section { padding: 85px 0; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:34px; }
+    .kicker { color:var(--cyan); text-transform:uppercase; letter-spacing:2px; font-size:.75rem; font-weight:700; margin-bottom:10px; }
+    h2 { font-size:clamp(2rem,4vw,3rem); letter-spacing:-1.4px; }
+    .section-head p { color:var(--muted); max-width:470px; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+    .panel { background:linear-gradient(145deg,rgba(21,31,49,.92),rgba(15,23,38,.94)); border:1px solid var(--line); border-radius:var(--radius); padding:26px; }
+    .panel p { color:var(--muted); }
+    .skills { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    .skill { padding:8px 12px; border-radius:10px; color:#d8e4f7; background:rgba(255,255,255,.055); border:1px solid var(--line); font-size:.86rem; }
+    .project-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+    .project-card { background:linear-gradient(145deg,rgba(21,31,49,.96),rgba(13,20,33,.96)); border:1px solid var(--line); border-radius:var(--radius); padding:25px; box-shadow:var(--shadow); }
+    .project-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:17px; }
+    .project-icon { width:48px; height:48px; display:grid; place-items:center; border-radius:15px; font-size:1.35rem; background:rgba(103,232,249,.1); border:1px solid rgba(103,232,249,.15); }
+    .tag { font-size:.72rem; color:var(--green); background:rgba(134,239,172,.08); padding:5px 9px; border-radius:999px; }
+    .project-card h3 { font-size:1.35rem; margin-bottom:7px; }
+    .project-card > p { color:var(--muted); font-size:.9rem; margin-bottom:20px; }
+    .app-box { border:1px solid var(--line); border-radius:16px; padding:17px; background:rgba(4,9,18,.48); }
+    .field { width:100%; min-width:0; border:1px solid var(--line); background:#0c1423; color:var(--text); border-radius:10px; padding:11px 12px; outline:none; }
+    .field:focus { border-color:rgba(103,232,249,.65); box-shadow:0 0 0 3px rgba(103,232,249,.08); }
+    .app-row { display:flex; gap:9px; margin-top:10px; }
+    .app-row > * { flex:1; }
+    .small-btn { border:1px solid rgba(103,232,249,.25); color:var(--cyan); background:rgba(103,232,249,.09); border-radius:10px; padding:10px 13px; font-weight:700; }
+    .small-btn:hover { background:rgba(103,232,249,.17); }
+    .display { width:100%; text-align:right; border:1px solid var(--line); border-radius:12px; background:#080f1c; color:var(--text); padding:14px; font:600 1.6rem "Space Grotesk"; margin-bottom:11px; }
+    .calc-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+    .calc-grid button { padding:12px 4px; border:1px solid var(--line); border-radius:10px; color:var(--text); background:#172338; font-weight:700; }
+    .calc-grid button:hover { background:#263752; }
+    .calc-grid .operator { color:var(--cyan); }
+    .calc-grid .equals { background:linear-gradient(120deg,var(--cyan),var(--purple)); color:#07111b; }
+    .total-row { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; color:var(--muted); font-size:.88rem; }
+    .total-row strong { color:var(--green); font:700 1.25rem "Space Grotesk"; }
+    .expense-list { list-style:none; display:grid; gap:8px; margin-top:13px; max-height:150px; overflow:auto; }
+    .expense-list li { display:flex; justify-content:space-between; gap:12px; padding:9px 10px; background:rgba(255,255,255,.045); border-radius:9px; font-size:.84rem; }
+    .expense-list small { color:var(--muted); }
+    .delete-expense { border:0; color:var(--danger); background:transparent; padding:0 4px; }
+    .quiz-question { font-weight:700; margin-bottom:13px; }
+    .quiz-options { display:grid; gap:8px; }
+    .quiz-options button { text-align:left; color:var(--text); background:#172338; border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+    .quiz-options button:hover:not(:disabled) { border-color:var(--cyan); }
+    .quiz-options button.correct { border-color:var(--green); background:rgba(134,239,172,.12); }
+    .quiz-options button.wrong { border-color:var(--danger); background:rgba(253,164,175,.1); }
+    .quiz-meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.82rem; margin-bottom:12px; }
+    .feedback { min-height:26px; color:var(--cyan); font-size:.88rem; margin-top:10px; }
+    .weather-result { margin-top:15px; border-radius:12px; padding:14px; background:rgba(103,232,249,.07); border:1px solid rgba(103,232,249,.14); }
+    .weather-main { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .weather-temp { font:700 2.1rem "Space Grotesk"; }
+    .weather-icon { font-size:2.5rem; }
+    .muted { color:var(--muted); font-size:.84rem; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+    .contact-links { display:grid; gap:12px; margin-top:18px; }
+    .contact-link { padding:13px 15px; background:rgba(255,255,255,.045); border:1px solid var(--line); border-radius:12px; color:#dce8fb; }
+    footer { border-top:1px solid var(--line); padding:25px 0; color:var(--muted); font-size:.85rem; text-align:center; }
+    .toast { position:fixed; bottom:22px; right:22px; background:#172338; border:1px solid var(--line); color:var(--text); padding:12px 16px; border-radius:12px; box-shadow:var(--shadow); opacity:0; transform:translateY(12px); transition:.25s; pointer-events:none; z-index:50; }
+    .toast.show { opacity:1; transform:translateY(0); }
+    @media(max-width:800px) {
+      .hero { grid-template-columns:1fr; min-height:auto; padding:75px 0; }
+      .hero-card { max-width:520px; }
+      .nav-links { display:none; position:absolute; top:76px; left:0; right:0; padding:20px; flex-direction:column; background:#0d1422; border-bottom:1px solid var(--line); }
+      .nav-links.open { display:flex; }
+      .menu-btn { display:block; }
+      .about-grid,.contact-grid { grid-template-columns:1fr; }
+    }
+    @media(max-width:620px) {
+      .container { width:min(100% - 28px,1120px); }
+      .project-grid { grid-template-columns:1fr; }
+      section { padding:65px 0; }
+      .section-head { display:block; }
+      .section-head p { margin-top:12px; }
+      h1 { letter-spacing:-1.8px; }
+      .project-card { padding:18px; }
+      .app-row { flex-wrap:wrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container">
+      <a class="logo" href="#home">mansi<span>.</span>dev</a>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    </nav>
+  </div>
+
+  <main>
+    <header class="container hero" id="home">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Available for opportunities</div>
+        <h1>Building digital<br><span class="gradient-text">experiences</span> that matter.</h1>
+        <p>Hi, I'm <strong>Mansi</strong>, an HDWT student and aspiring web developer who enjoys turning ideas into fast, accessible, and delightful web experiences.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#projects">Explore my work ↗</a>
+          <a class="btn secondary" href="#contact">Let's connect</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="avatar">AM</div>
+        <h3>HDWT Student &amp; Web Developer</h3>
+        <p>Currently studying HDWT and building my skills in web design, HTML, CSS, and JavaScript through practical projects.</p>
+        <div class="mini-stats">
+          <div class="mini-stat"><strong>4</strong><span>Interactive projects</span></div>
+          <div class="mini-stat"><strong>100%</strong><span>Curiosity powered</span></div>
+        </div>
+      </aside>
+    </header>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="kicker">A little about me</div><h2>Design-minded. <span class="gradient-text">Code-driven.</span></h2></div>
+          <p>I combine thoughtful design with reliable code to create useful digital products.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <h3 style="margin-bottom:12px">Who I am</h3>
+            <p>I'm Mansi, an HDWT student passionate about web design and development. I enjoy learning by building interactive websites and practical applications. I'm developing my skills in HTML, CSS, and JavaScript, with a focus on responsive layouts and user-friendly experiences.</p>
+          </div>
+          <div class="panel">
+            <h3>My course &amp; toolkit</h3>
+            <div class="skills">
+              <span class="skill">HDWT</span><span class="skill">HTML5</span><span class="skill">CSS3</span><span class="skill">JavaScript</span>
+              <span class="skill">Responsive Design</span><span class="skill">Git & GitHub</span><span class="skill">UI Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="kicker">Selected work</div><h2>Projects in <span class="gradient-text">action.</span></h2></div>
+          <p>Try the mini apps below — each one is interactive and runs directly in this page.</p>
+        </div>
+        <div class="project-grid">
+          <!-- Calculator -->
+          <article class="project-card">
+            <div class="project-top"><div class="project-icon">⌗</div><span class="tag">JavaScript</span></div>
+            <h3>Smart Calculator</h3>
+            <p>A compact calculator for everyday arithmetic.</p>
+            <div class="app-box">
+              <input class="display" id="calcDisplay" value="0" aria-label="Calculator display" readonly>
+              <div class="calc-grid" id="calcKeys">
+                <button class="operator" data-key="clear">AC</button><button class="operator" data-key="back">⌫</button><button class="operator" data-value="%">%</button><button class="operator" data-value="/">÷</button>
+                <button data-value="7">7</button><button data-value="8">8</button><button data-value="9">9</button><button class="operator" data-value="*">×</button>
+                <button data-value="4">4</button><button data-value="5">5</button><button data-value="6">6</button><button class="operator" data-value="-">−</button>
+                <button data-value="1">1</button><button data-value="2">2</button><button data-value="3">3</button><button class="operator" data-value="+">+</button>
+                <button data-value="0" style="grid-column:span 2">0</button><button data-value=".">.</button><button class="equals" data-key="equals">=</button>
+              </div>
+              <p class="muted" style="margin-top:10px">Tip: use AC to clear the current calculation.</p>
+            </div>
+          </article>
+
+          <!-- Expense tracker -->
+          <article class="project-card">
+            <div class="project-top"><div class="project-icon">₹</div><span class="tag">Local storage</span></div>
+            <h3>Expense Tracker</h3>
+            <p>Add expenses and keep track of your spending. Your list is saved in this browser.</p>
+            <div class="app-box">
+              <div class="total-row"><span>Total expenses</span><strong id="expenseTotal">₹0.00</strong></div>
+              <input class="field" id="expenseName" placeholder="Expense name (e.g. Lunch)" maxlength="40">
+              <div class="app-row">
+                <input class="field" id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="Amount ₹">
+                <button class="small-btn" id="addExpense">+ Add</button>
+              </div>
+              <ul class="expense-list" id="expenseList"><li class="muted">No expenses yet — add your first one.</li></ul>
+            </div>
+          </article>
+
+          <!-- Quiz -->
+          <article class="project-card">
+            <div class="project-top"><div class="project-icon">✦</div><span class="tag">Quick game</span></div>
+            <h3>Quick Quiz</h3>
+            <p>Test your web knowledge with a short multiple-choice challenge.</p>
+            <div class="app-box">
+              <div class="quiz-meta"><span id="quizProgress">Question 1 / 5</span><span>Score: <b id="quizScore">0</b></span></div>
+              <div class="quiz-question" id="quizQuestion">Loading question…</div>
+              <div class="quiz-options" id="quizOptions"></div>
+              <div class="feedback" id="quizFeedback" aria-live="polite"></div>
+              <button class="small-btn" id="nextQuestion" style="width:100%;margin-top:8px" disabled>Next question →</button>
+            </div>
+          </article>
+
+          <!-- Weather -->
+          <article class="project-card">
+            <div class="project-top"><div class="project-icon">☼</div><span class="tag">Live weather</span></div>
+            <h3>Weather Finder</h3>
+            <p>Search a city to see current conditions. Uses the free Open-Meteo service — no API key required.</p>
+            <div class="app-box">
+              <div class="app-row" style="margin-top:0">
+                <input class="field" id="weatherCity" placeholder="Enter a city (e.g. Delhi)" value="New Delhi">
+                <button class="small-btn" id="weatherSearch">Search</button>
+              </div>
+              <div class="feedback" id="weatherMessage" aria-live="polite">Search for a city to load its weather.</div>
+              <div class="weather-result" id="weatherResult" hidden>
+                <div class="weather-main">
+                  <div><div class="muted" id="weatherPlace"></div><div class="weather-temp" id="weatherTemp">--°</div><div id="weatherDescription"></div></div>
+                  <div class="weather-icon" id="weatherIcon">☀️</div>
+                </div>
+                <div class="muted" id="weatherDetails" style="margin-top:12px"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="kicker">Get in touch</div><h2>Let's build something <span class="gradient-text">great.</span></h2></div>
+          <p>Have an idea, opportunity, or just want to say hello? I'd love to hear from you.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="panel">
+            <h3>Let's talk</h3>
+            <p style="margin-top:10px">I'm open to collaboration, freelance projects, and new opportunities. Update the links with your own details.</p>
+            <div class="contact-links">
+              <a class="contact-link" href="mailto:hello@example.com">✉ &nbsp; hello@example.com</a>
+              <a class="contact-link" href="https://github.com/" target="_blank" rel="noopener">⌘ &nbsp; GitHub profile ↗</a>
+              <a class="contact-link" href="https://www.linkedin.com/" target="_blank" rel="noopener">in &nbsp; LinkedIn profile ↗</a>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Quick note</h3>
+            <p style="margin:10px 0 16px">This demo form opens your email app with a pre-filled message.</p>
+            <form id="contactForm">
+              <input class="field" id="contactName" placeholder="Your name" required style="margin-bottom:10px">
+              <input class="field" id="contactEmail" type="email" placeholder="Your email" required style="margin-bottom:10px">
+              <textarea class="field" id="contactMessage" placeholder="Your message" rows="4" required style="resize:vertical"></textarea>
+              <button class="btn" type="submit" style="margin-top:13px;width:100%">Prepare email ↗</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container">© <span id="year"></span> Mansi. Crafted with HTML, CSS & JavaScript.</div></footer>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    // Navigation
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Small toast helper
+    let toastTimer;
+    function toast(message) {
+      const el = document.getElementById('toast');
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    // Calculator: only accepts calculator button characters; never evaluates arbitrary user code.
+    const calcDisplay = document.getElementById('calcDisplay');
+    let calcExpression = '';
+    document.getElementById('calcKeys').addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      const key = button.dataset.key;
+      const value = button.dataset.value;
+      if (key === 'clear') { calcExpression = ''; calcDisplay.value = '0'; return; }
+      if (key === 'back') { calcExpression = calcExpression.slice(0, -1); calcDisplay.value = calcExpression || '0'; return; }
+      if (key === 'equals') {
+        try {
+          if (!calcExpression || !/^[0-9+\-*/%.() ]+$/.test(calcExpression)) throw new Error();
+          const result = Function('"use strict"; return (' + calcExpression + ')')();
+          if (!Number.isFinite(result)) throw new Error();
+          calcExpression = String(Number(result.toFixed(10)));
+          calcDisplay.value = calcExpression;
+        } catch { calcDisplay.value = 'Error'; calcExpression = ''; }
+        return;
+      }
+      if (value) {
+        if (calcExpression.length >= 32) return;
+        calcExpression += value;
+        calcDisplay.value = calcExpression;
+      }
+    });
+
+    // Expense tracker with browser localStorage persistence.
+    const expenseStorageKey = 'mansiPortfolioExpenses';
+    let expenses = [];
+    try { expenses = JSON.parse(localStorage.getItem(expenseStorageKey) || '[]'); if (!Array.isArray(expenses)) expenses = []; } catch { expenses = []; }
+    const expenseList = document.getElementById('expenseList');
+    function renderExpenses() {
+      const total = expenses.reduce((sum, item) => sum + item.amount, 0);
+      document.getElementById('expenseTotal').textContent = total.toLocaleString('en-IN', { style:'currency', currency:'INR' });
+      expenseList.innerHTML = '';
+      if (!expenses.length) {
+        const empty = document.createElement('li'); empty.className = 'muted'; empty.textContent = 'No expenses yet — add your first one.'; expenseList.appendChild(empty);
+      } else {
+        expenses.forEach((item, index) => {
+          const li = document.createElement('li');
+          const label = document.createElement('span'); label.textContent = item.name;
+          const right = document.createElement('span');
+          right.textContent = item.amount.toLocaleString('en-IN', { style:'currency', currency:'INR' }) + ' ';
+          const del = document.createElement('button'); del.className = 'delete-expense'; del.textContent = '×'; del.setAttribute('aria-label', 'Delete ' + item.name);
+          del.addEventListener('click', () => { expenses.splice(index, 1); saveExpenses(); });
+          right.appendChild(del); li.append(label, right); expenseList.appendChild(li);
+        });
+      }
+    }
+    function saveExpenses() { localStorage.setItem(expenseStorageKey, JSON.stringify(expenses)); renderExpenses(); }
+    document.getElementById('addExpense').addEventListener('click', () => {
+      const nameInput = document.getElementById('expenseName');
+      const amountInput = document.getElementById('expenseAmount');
+      const name = nameInput.value.trim();
+      const amount = Number(amountInput.value);
+      if (!name || !Number.isFinite(amount) || amount <= 0) { toast('Enter an expense name and a valid amount.'); return; }
+      expenses.push({ name, amount });
+      saveExpenses(); nameInput.value = ''; amountInput.value = ''; nameInput.focus();
+    });
+    renderExpenses();
+
+    // Quick quiz
+    const questions = [
+      { q:'What does HTML stand for?', options:['HyperText Markup Language','HighText Machine Language','HyperTool Multi Language','Home Tool Markup Language'], answer:0 },
+      { q:'Which CSS property changes text color?', options:['font-style','text-color','color','background'], answer:2 },
+      { q:'Which keyword declares a block-scoped variable?', options:['var','let','define','dim'], answer:1 },
+      { q:'Which method selects an element by its ID?', options:['queryClass()','getElementById()','selectId()','findElement()'], answer:1 },
+      { q:'Which symbol is used for a single-line JavaScript comment?', options:['<!-- -->','##','//','**'], answer:2 }
+    ];
+    let questionIndex = 0, score = 0, answered = false;
+    const quizQuestion = document.getElementById('quizQuestion');
+    const quizOptions = document.getElementById('quizOptions');
+    const quizFeedback = document.getElementById('quizFeedback');
+    const nextQuestion = document.getElementById('nextQuestion');
+    function renderQuestion() {
+      answered = false;
+      const item = questions[questionIndex];
+      document.getElementById('quizProgress').textContent = `Question ${questionIndex + 1} / ${questions.length}`;
+      document.getElementById('quizScore').textContent = score;
+      quizQuestion.textContent = item.q; quizOptions.innerHTML = ''; quizFeedback.textContent = '';
+      nextQuestion.disabled = true;
+      nextQuestion.textContent = questionIndex === questions.length - 1 ? 'See result ↗' : 'Next question →';
+      item.options.forEach((option, index) => {
+        const btn = document.createElement('button'); btn.textContent = option;
+        btn.addEventListener('click', () => chooseAnswer(index));
+        quizOptions.appendChild(btn);
+      });
+    }
+    function chooseAnswer(index) {
+      if (answered) return;
+      answered = true;
+      const correct = questions[questionIndex].answer;
+      [...quizOptions.children].forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === correct) btn.classList.add('correct');
+        if (i === index && i !== correct) btn.classList.add('wrong');
+      });
+      if (index === correct) { score++; quizFeedback.textContent = 'Correct — nice work!'; }
+      else quizFeedback.textContent = 'Not quite. The correct answer is highlighted.';
+      document.getElementById('quizScore').textContent = score;
+      nextQuestion.disabled = false;
+    }
+    nextQuestion.addEventListener('click', () => {
+      if (!answered) return;
+      if (questionIndex === questions.length - 1) {
+        quizQuestion.textContent = `You scored ${score} out of ${questions.length}!`;
+        quizOptions.innerHTML = '';
+        quizFeedback.textContent = score === questions.length ? 'Perfect score. Brilliant!' : 'Good effort — try again to improve your score.';
+        nextQuestion.textContent = 'Play again ↻'; nextQuestion.disabled = false;
+        nextQuestion.onclick = () => { questionIndex = 0; score = 0; nextQuestion.onclick = null; renderQuestion(); };
+      } else { questionIndex++; renderQuestion(); }
+    });
+    renderQuestion();
+
+    // Weather app: Open-Meteo geocoding + current weather endpoints, no API key.
+    const weatherSearch = document.getElementById('weatherSearch');
+    const weatherCity = document.getElementById('weatherCity');
+    const weatherMessage = document.getElementById('weatherMessage');
+    const weatherResult = document.getElementById('weatherResult');
+    const weatherCodes = {
+      0:['Clear sky','☀️'],1:['Mainly clear','🌤️'],2:['Partly cloudy','⛅'],3:['Overcast','☁️'],
+      45:['Foggy','🌫️'],48:['Rime fog','🌫️'],51:['Light drizzle','🌦️'],53:['Drizzle','🌦️'],55:['Heavy drizzle','🌧️'],
+      61:['Light rain','🌦️'],63:['Rain','🌧️'],65:['Heavy rain','🌧️'],71:['Light snow','🌨️'],73:['Snow','🌨️'],75:['Heavy snow','❄️'],
+      80:['Rain showers','🌦️'],81:['Rain showers','🌧️'],82:['Heavy showers','⛈️'],95:['Thunderstorm','⛈️'],96:['Thunderstorm with hail','⛈️'],99:['Thunderstorm with hail','⛈️']
+    };
+    async function loadWeather() {
+      const city = weatherCity.value.trim();
+      if (!city) { weatherMessage.textContent = 'Please enter a city name.'; weatherResult.hidden = true; return; }
+      weatherSearch.disabled = true; weatherSearch.textContent = 'Loading…'; weatherMessage.textContent = 'Finding weather data…'; weatherResult.hidden = true;
+      try {
+        const geoResponse = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`);
+        if (!geoResponse.ok) throw new Error('Could not reach the location service.');
+        const geo = await geoResponse.json();
+        if (!geo.results || !geo.results.length) throw new Error('City not found. Check the spelling and try again.');
+        const place = geo.results[0];
+        const weatherResponse = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto`);
+        if (!weatherResponse.ok) throw new Error('Could not load weather right now.');
+        const data = await weatherResponse.json();
+        const current = data.current;
+        const condition = weatherCodes[current.weather_code] || ['Current conditions','🌡️'];
+        document.getElementById('weatherPlace').textContent = [place.name, place.admin1, place.country].filter(Boolean).join(', ');
+        document.getElementById('weatherTemp').textContent = `${Math.round(current.temperature_2m)}°C`;
+        document.getElementById('weatherDescription').textContent = condition[0];
+        document.getElementById('weatherIcon').textContent = condition[1];
+        document.getElementById('weatherDetails').textContent = `Feels like ${Math.round(current.apparent_temperature)}°C  ·  Humidity ${current.relative_humidity_2m}%  ·  Wind ${Math.round(current.wind_speed_10m)} km/h`;
+        weatherResult.hidden = false; weatherMessage.textContent = 'Weather updated successfully.';
+      } catch (error) {
+        weatherMessage.textContent = error.message || 'Something went wrong. Please try again.';
+      } finally { weatherSearch.disabled = false; weatherSearch.textContent = 'Search'; }
+    }
+    weatherSearch.addEventListener('click', loadWeather);
+    weatherCity.addEventListener('keydown', event => { if (event.key === 'Enter') loadWeather(); });
+    loadWeather();
+
+    // Demo contact form: opens a mail draft; replace the address with your own.
+    document.getElementById('contactForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const message = document.getElementById('contactMessage').value.trim();
+      const subject = encodeURIComponent(`Portfolio message from ${name}`);
+      const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
+      window.location.href = `mailto:hello@example.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
